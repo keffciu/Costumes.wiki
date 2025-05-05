@@ -88,3 +88,18 @@ Zostaną podane również wartości w tabelach - są one tylko i wyłącznie prz
 - Przy 100% redukcji, gracz jest całkowicie odporny na obrażenia od upadku
 - Bonus może działać razem z innymi efektami redukującymi obrażenia od upadku (np. eliksir powolnego spadania)
 
+### Więcej życia (HEALTH_BOOST)
+
+❤️ **ID:** `HEALTH_BOOST`
+
+**Opis:** Bonus zwiększający maksymalną ilość punktów życia gracza.
+
+**Mechanika działania:**
+- Bonus bezpośrednio zwiększa maksymalną wartość punktów życia gracza
+- Efekt utrzymuje się tak długo, jak długo bonus jest aktywny
+
+**Interakcje:**
+- Bonus działa kumulatywnie z innymi efektami zwiększającymi zdrowie (np. eliksir zdrowia, złote jabłka)
+- Po dezaktywacji bonusu, maksymalne zdrowie gracza wraca do normalnego poziomu
+- Jeśli aktualne zdrowie gracza przekracza nowe maksimum po dezaktywacji, zostanie ono obniżone do nowego maksimum
+- Bonus wpływa na atrybut `GENERIC_MAX_HEALTH`
