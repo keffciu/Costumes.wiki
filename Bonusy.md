@@ -13,6 +13,13 @@
   - [Zatrucie przeciwnika (POISON_ENEMY)](#zatrucie-przeciwnika-poison_enemy)
   - [Odporność na negatywne efekty (PROTECTION_BAD_EFFECTS)](#odporność-na-negatywne-efekty-protection_bad_effects)
   - [Szansa na cios krytyczny (CRITICAL_STRIKE)](#szansa-na-cios-krytyczny-critical_strike)
+  - [Kradzież życia (LIFESTEAL)](#kradzież-życia-lifesteal)
+  - [Odporność na odrzut (KNOCKBACK_RESISTANCE)](#odporność-na-odrzut-knockback_resistance)
+  - [Kolczasta aura (THORNS_AURA)](#kolczasta-aura-thorns_aura)
+  - [Podpalanie przeciwników (FIRE_ASPECT_HITS)](#podpalanie-przeciwników-fire_aspect_hits)
+  - [Zwiększone obrażenia od strzał (ARROW_DAMAGE)](#zwiększone-obrażenia-od-strzał-arrow_damage)
+  - [Odrzut od strzał (ARROW_KNOCKBACK)](#odrzut-od-strzał-arrow_knockback)
+  - [Uderzenie tarczą (SHIELD_BASH)](#uderzenie-tarczą-shield_bash)
 
 ## Wprowadzenie
 
@@ -224,3 +231,120 @@ Zostaną podane również wartości w tabelach - są one tylko i wyłącznie prz
 - Działa ze wszystkimi rodzajami ataków wręcz
 - Bonus jest niezależny od standardowego mechanizmu ciosów krytycznych w Minecraft
 - Może działać razem z innymi bonusami zwiększającymi obrażenia
+
+### Kradzież życia (LIFESTEAL)
+❤️‍🩹 **ID:** `LIFESTEAL`
+
+**Opis:** Bonus pozwalający na odzyskiwanie części zdrowia przy zadawaniu obrażeń przeciwnikom.
+
+**Mechanika działania:**
+- Gdy gracz z aktywnym bonusem zadaje obrażenia, odzyskuje część zadanych obrażeń jako punkty życia
+- Ilość odzyskanego zdrowia jest równa procentowi zadanych obrażeń, określonemu przez wartość bonusu
+- Na przykład, przy bonusie 20% i zadaniu 10 punktów obrażeń, gracz odzyska 2 punkty życia
+- Odzyskane zdrowie nie może przekroczyć maksymalnej wartości zdrowia gracza
+
+**Interakcje:**
+- Bonus działa przy wszystkich rodzajach ataków zadawanych przez gracza
+- Działa tylko wtedy, gdy gracz bezpośrednio zadaje obrażenia (nie działa np. przy obrażeniach od ognia czy trucizny)
+- Efekt jest natychmiastowy i nie wymaga dodatkowych akcji ze strony gracza
+- Bonus jest szczególnie skuteczny przy walce z wieloma przeciwnikami lub bossami
+- Może być używany jako strategia przetrwania, pozwalając na regenerację zdrowia podczas walki
+
+### Odporność na odrzut (KNOCKBACK_RESISTANCE)
+🧱 **ID:** `KNOCKBACK_RESISTANCE`
+
+**Opis:** Bonus zmniejszający siłę odrzutu.
+
+**Mechanika działania:**
+- Bonus bezpośrednio wpływa na atrybut odporności na odrzut gracza (GENERIC_KNOCKBACK_RESISTANCE)
+- Wartość bonusu jest przeliczana z procentów na wartość atrybutu (od 0.0 do 1.0)
+- Przy 100% odporności, gracz jest całkowicie niewrażliwy na odrzut
+
+**Interakcje:**
+- Działa na wszystkie źródła odrzutu (ataki mobów, graczy, eksplozje)
+- Wartość bonusu jest ograniczona do maksymalnie 1.0 (100% odporności)
+- Bonus wpływa na atrybut `GENERIC_KNOCKBACK_RESISTANCE`
+
+### Kolczasta aura (THORNS_AURA)
+🌵 **ID:** `THORNS_AURA`
+
+**Opis:** Bonus odbijający część otrzymanych obrażeń z powrotem do atakującego.
+
+**Mechanika działania:**
+- Gdy gracz z aktywnym bonusem otrzymuje obrażenia, atakujący również otrzymuje obrażenia
+- Ilość obrażeń zadanych atakującemu jest równa procentowi otrzymanych obrażeń, określonemu przez wartość bonusu
+- Na przykład, przy bonusie 30% i otrzymaniu 10 punktów obrażeń, atakujący otrzyma 3 punkty obrażeń
+
+**Interakcje:**
+- Obrażenia są zadawane bezpośrednio po otrzymaniu ataku
+- Gracz jest uznawany za źródło obrażeń zadanych przez aurę
+- Bonus działa podobnie do zaklęcia Ciernie (Thorns), ale nie wymaga zbroi
+
+### Podpalanie przeciwników (FIRE_ASPECT_HITS)
+🔥 **ID:** `FIRE_ASPECT_HITS`
+
+**Opis:** Bonus dający szansę na podpalenie przeciwnika podczas ataku.
+
+**Mechanika działania:**
+- Przy każdym ataku istnieje szansa na podpalenie przeciwnika
+- Szansa na podpalenie jest równa wartości bonusu w procentach
+- Podpalony przeciwnik płonie przez 3 sekundy (60 ticków)
+- Jeśli przeciwnik już płonie, czas palenia zostanie przedłużony do minimum 3 sekund
+
+**Interakcje:**
+- Działa tylko na żywe istoty (LivingEntity)
+- Efekt jest podobny do zaklęcia Aspect Ognia (Fire Aspect), ale działa bez konieczności posiadania zaklętej broni
+- Podpalenie zadaje dodatkowe obrażenia w czasie
+
+### Zwiększone obrażenia od strzał (ARROW_DAMAGE)
+🏹 **ID:** `ARROW_DAMAGE`
+
+**Opis:** Bonus zwiększający obrażenia zadawane przez strzały wystrzelone przez gracza.
+
+**Mechanika działania:**
+- Bonus działa na zasadzie procentowego zwiększenia obrażeń zadawanych przez strzały
+- Gdy gracz z aktywnym bonusem trafia strzałą w cel, obrażenia są zwiększane o określony procent
+- Na przykład, przy bonusie 25%, strzała zadająca 10 punktów obrażeń zada 12.5 punktów
+
+**Interakcje:**
+- Bonus działa tylko na strzały wystrzelone przez gracza (zwykłe i spektralne)
+- Działa kumulatywnie z zaklęciami łuku (np. Moc, Ostrze)
+- Bonus jest stosowany przed redukcją obrażeń przez zbroję przeciwnika
+- Efekt dotyczy tylko obrażeń zadawanych bezpośrednio przez strzałę, nie wpływa na dodatkowe efekty (np. ogień)
+
+### Odrzut od strzał (ARROW_KNOCKBACK)
+↩️ **ID:** `ARROW_KNOCKBACK`
+
+**Opis:** Bonus zwiększający siłę odrzutu przeciwników trafionych strzałami gracza.
+
+**Mechanika działania:**
+- Gdy strzała wystrzelona przez gracza z aktywnym bonusem trafia w cel, siła odrzutu jest zwiększana
+- Wartość bonusu określa procentowe zwiększenie standardowego odrzutu
+- Kierunek odrzutu zależy od kierunku, w którym patrzył strzelec w momencie trafienia
+- Efekt jest natychmiastowy po trafieniu celu
+
+**Interakcje:**
+- Działa tylko na żywe istoty (LivingEntity)
+- Bonus działa kumulatywnie z zaklęciem Odrzut (Punch) na łuku
+- Zwiększony odrzut może być wykorzystany taktycznie do odsuwania przeciwników
+- Efekt jest szczególnie przydatny w PvP oraz przy walce z mobami na dystans
+- Siła odrzutu jest skalowana, aby zapobiec zbyt dużym wartościom przy wysokich bonusach
+
+### Uderzenie tarczą (SHIELD_BASH)
+🛡️ **ID:** `SHIELD_BASH`
+
+**Opis:** Bonus umożliwiający odrzucanie i zadawanie obrażeń pobliskim przeciwnikom podczas blokowania tarczą.
+
+**Mechanika działania:**
+- Aktywuje się, gdy gracz blokuje tarczą i wchodzi w interakcję z inną istotą
+- Odrzuca wszystkie żywe istoty w promieniu 3 bloków od gracza
+- Zadaje 2 punkty obrażeń odrzuconym istotom
+- Po użyciu umiejętność przechodzi w stan odnowienia (cooldown)
+- Czas odnowienia jest określony przez wartość bonusu w sekundach
+
+**Interakcje:**
+- Działa tylko gdy tarcza jest aktywna (gracz blokuje) i nie jest na cooldownie
+- Efekt jest sygnalizowany dźwiękiem blokowania tarczą i efektem cząsteczek
+- Kierunek odrzutu zależy od względnego położenia gracza i celu
+- Bonus jest szczególnie przydatny w walce z wieloma przeciwnikami na raz
+- Może być używany zarówno defensywnie (do ucieczki) jak i ofensywnie (do przerwania ataku)
